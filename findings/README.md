@@ -13,30 +13,30 @@ concrete suggested fix.
 
 ## All findings
 
-| # | Severity | Function(s) | Finding | Doc |
-|---|----------|-------------|---------|-----|
-| 01 | High | `_mktemp` | _mktemp does not reset OPTIND, so `state rm` writes its state backup to /tmp instead of the module dir | [open](01-mktemp-optind-not-reset.md) |
-| 02 | High | `_cmd_apply` | _cmd_apply errored.tfstate recovery is unreachable (set -e abort + impossible condition + inverted guard) | [open](02-apply-errored-tfstate-recovery-dead-code.md) |
-| 03 | High | `_cmd_init` | _already_ran_cmd_init is never reset, so an explicit `init` after a dependency init is silently skipped | [open](03-already-ran-cmd-init-never-reset.md) |
-| 04 | Medium-High | `_tf_ver / _default_vars` | Startup version parse aborts with no message when the --version banner does not match the grep | [open](04-version-banner-parse-aborts-silently.md) |
-| 05 | Medium-High | `_process_cmds` | _process_cmds splits one invocation in two when a token collides with a command name | [open](05-process-cmds-subcommand-split.md) |
-| 06 | Medium | `_cmd_validate` | validate version gate swallows _tf_ver failure and emits a spurious error on a non-numeric minor version | [open](06-validate-version-gate-swallows-and-crashes.md) |
-| 07 | Medium-Low | `_cmd_approve` | _cmd_approve aborts before the YES/NO check on non-interactive (EOF) stdin | [open](07-approve-read-aborts-on-eof.md) |
-| 08 | Medium-Low | `_cmd_shell` | _cmd_shell captures ret=$? after `! _cmd_get`, which is always 0, masking the real failure | [open](08-shell-negated-ret-mask.md) |
-| 09 | Medium | `_rfindfiles` | _rfindfiles uses an unquoted `for p in $cwd/$f`, breaking auto-discovery in paths with spaces | [open](09-rfindfiles-unquoted-glob-wordsplit.md) |
-| 10 | Medium-Low | `_cmd_aws_bootstrap` | _cmd_aws_bootstrap passes -backend-config twice to the final init | [open](10-aws-bootstrap-double-backend-config.md) |
-| 11 | Low-Medium | `_mktemp` | _mktemp can loop forever when the target directory is unwritable (errors hidden by 2>&-) | [open](11-mktemp-infinite-loop-unwritable-dir.md) |
-| 12 | Portability | `(pervasive)` | Empty `"${arr[@]}"` under set -u aborts on bash <= 4.3 (e.g. macOS stock bash 3.2) | [open](12-empty-array-set-u-old-bash.md) |
-| 13 | Low | `_rfindfiles` | _rfindfiles never searches direct children of / (root off-by-one) | [open](13-rfindfiles-skips-first-level-dirs.md) |
-| 14 | Low | `_readlinkf` | _readlinkf leaks globals (t, link, m_s) and clears CDPATH process-wide | [open](14-readlinkf-global-variable-leak.md) |
-| 15 | Low | `_cmd_destroy / _default_vars` | USE_PLANFILE default is read as :-0 in destroy but initialized as :-1 elsewhere | [open](15-use-planfile-default-mismatch.md) |
-| 16 | Security | `_load_conf / -E` | terraformsh sources ./.terraformshrc and ./terraformsh.conf from the CWD with no trust check | [open](16-implicit-code-execution-from-cwd.md) |
-| 17 | Low | `_cmd_aws_bootstrap` | _cmd_aws_bootstrap bucket/dynamodb_table parsing only strips double quotes and caches first match | [open](17-aws-bootstrap-value-parsing-fragile.md) |
-| 18 | Maintainability | `most _cmd_*` | ~20 near-identical _cmd_* wrappers are copy-paste with drift | [open](18-duplicated-cmd-functions.md) |
-| 19 | Maintainability | `_default_vars` | The both/terraform/tofu selection cascade is open-coded four times | [open](19-tool-cascade-duplicated.md) |
-| 20 | Maintainability | `_tf_ver / _default_vars` | `$TERRAFORM --version` is parsed with a duplicated regex and spawned repeatedly instead of cached | [open](20-version-spawned-repeatedly.md) |
-| 21 | Maintainability | `_process_cmds` | _process_cmds builds `array=(...)` source strings that are later eval'd to pass arrays | [open](21-eval-constructed-array.md) |
-| 22 | Maintainability | `_cmd_aws_bootstrap` | aws_bootstrap hardcodes AWS S3/DynamoDB/jq into an otherwise cloud-agnostic wrapper | [open](22-aws-bootstrap-altitude.md) |
+| # | Severity | Function(s) | Finding | Status | Doc |
+|---|----------|-------------|---------|--------|-----|
+| 01 | High | `_mktemp` | _mktemp does not reset OPTIND, so `state rm` writes its state backup to /tmp instead of the module dir | Open | [doc](01-mktemp-optind-not-reset.md) |
+| 02 | High | `_cmd_apply` | _cmd_apply errored.tfstate recovery is unreachable (set -e abort + impossible condition + inverted guard) | Open | [doc](02-apply-errored-tfstate-recovery-dead-code.md) |
+| 03 | High | `_cmd_init` | _already_ran_cmd_init is never reset, so an explicit `init` after a dependency init is silently skipped | Open | [doc](03-already-ran-cmd-init-never-reset.md) |
+| 04 | Medium-High | `_tf_ver / _default_vars` | Startup version parse aborts with no message when the --version banner does not match the grep | Open | [doc](04-version-banner-parse-aborts-silently.md) |
+| 05 | Medium-High | `_process_cmds` | _process_cmds splits one invocation in two when a token collides with a command name | Open | [doc](05-process-cmds-subcommand-split.md) |
+| 06 | Medium | `_cmd_validate` | validate version gate swallows _tf_ver failure and emits a spurious error on a non-numeric minor version | Open | [doc](06-validate-version-gate-swallows-and-crashes.md) |
+| 07 | Medium-Low | `_cmd_approve` | _cmd_approve aborts before the YES/NO check on non-interactive (EOF) stdin | Open | [doc](07-approve-read-aborts-on-eof.md) |
+| 08 | Medium-Low | `_cmd_shell` | _cmd_shell captures ret=$? after `! _cmd_get`, which is always 0, masking the real failure | Open | [doc](08-shell-negated-ret-mask.md) |
+| 09 | Medium | `_rfindfiles` | _rfindfiles uses an unquoted `for p in $cwd/$f`, breaking auto-discovery in paths with spaces | Fixed ([#51](https://github.com/pwillis-els/terraformsh/pull/51)) | [doc](09-rfindfiles-unquoted-glob-wordsplit.md) |
+| 10 | Medium-Low | `_cmd_aws_bootstrap` | _cmd_aws_bootstrap passes -backend-config twice to the final init | Open | [doc](10-aws-bootstrap-double-backend-config.md) |
+| 11 | Low-Medium | `_mktemp` | _mktemp can loop forever when the target directory is unwritable (errors hidden by 2>&-) | Open | [doc](11-mktemp-infinite-loop-unwritable-dir.md) |
+| 12 | Portability | `(pervasive)` | Empty `"${arr[@]}"` under set -u aborts on bash <= 4.3 (e.g. macOS stock bash 3.2) | Open | [doc](12-empty-array-set-u-old-bash.md) |
+| 13 | Low | `_rfindfiles` | _rfindfiles never searches direct children of / (root off-by-one) | Open | [doc](13-rfindfiles-skips-first-level-dirs.md) |
+| 14 | Low | `_readlinkf` | _readlinkf leaks globals (t, link, m_s) and clears CDPATH process-wide | Open | [doc](14-readlinkf-global-variable-leak.md) |
+| 15 | Low | `_cmd_destroy / _default_vars` | USE_PLANFILE default is read as :-0 in destroy but initialized as :-1 elsewhere | Open | [doc](15-use-planfile-default-mismatch.md) |
+| 16 | Security | `_load_conf / -E` | terraformsh sources ./.terraformshrc and ./terraformsh.conf from the CWD with no trust check | Open | [doc](16-implicit-code-execution-from-cwd.md) |
+| 17 | Low | `_cmd_aws_bootstrap` | _cmd_aws_bootstrap bucket/dynamodb_table parsing only strips double quotes and caches first match | Open | [doc](17-aws-bootstrap-value-parsing-fragile.md) |
+| 18 | Maintainability | `most _cmd_*` | ~20 near-identical _cmd_* wrappers are copy-paste with drift | Open | [doc](18-duplicated-cmd-functions.md) |
+| 19 | Maintainability | `_default_vars` | The both/terraform/tofu selection cascade is open-coded four times | Open | [doc](19-tool-cascade-duplicated.md) |
+| 20 | Maintainability | `_tf_ver / _default_vars` | `$TERRAFORM --version` is parsed with a duplicated regex and spawned repeatedly instead of cached | Open | [doc](20-version-spawned-repeatedly.md) |
+| 21 | Maintainability | `_process_cmds` | _process_cmds builds `array=(...)` source strings that are later eval'd to pass arrays | Open | [doc](21-eval-constructed-array.md) |
+| 22 | Maintainability | `_cmd_aws_bootstrap` | aws_bootstrap hardcodes AWS S3/DynamoDB/jq into an otherwise cloud-agnostic wrapper | Open | [doc](22-aws-bootstrap-altitude.md) |
 
 ## Correctness — High
 
@@ -75,7 +75,7 @@ declare masks a failing _tf_ver under set -e, and the unquoted -lt test prints a
 *Related / consider bundling with: 04.*
 
 ### [09 — _rfindfiles uses an unquoted `for p in $cwd/$f`, breaking auto-discovery in paths with spaces](09-rfindfiles-unquoted-glob-wordsplit.md)
-*Severity: Medium · Function(s): `_rfindfiles`*  
+*Severity: Medium · Function(s): `_rfindfiles`* · **Fixed in [#51](https://github.com/pwillis-els/terraformsh/pull/51)**  
 Unquoted `for p in $cwd/$f` in `_rfindfiles` word-splits any space-containing ancestor path, so parent terraform.sh.tfvars / backend.sh.tfvars files are silently never inherited.
   
 *Related / consider bundling with: 13.*
@@ -173,7 +173,7 @@ The single-cloud aws_bootstrap command bakes AWS resource addresses, the aws/jq 
 Some findings touch the same function and are cleanest to fix together:
 
 - **`_mktemp`** — 01 (OPTIND) + 11 (infinite loop)
-- **`_rfindfiles`** — 09 (unquoted glob) + 13 (root off-by-one)
+- **`_rfindfiles`** — 09 (unquoted glob, fixed in #51) + 13 (root off-by-one, still open)
 - **`_cmd_aws_bootstrap`** — 10 (double backend-config) + 17 (value parsing); 22 (altitude) is a larger refactor, keep separate
 - **version handling** — 04 (silent abort) + 06 (validate gate) + 20 (caching), all in `_tf_ver`/`_default_vars`
 - **cleanup/altitude** (18–22) are refactors; land them after the correctness fixes so diffs stay reviewable

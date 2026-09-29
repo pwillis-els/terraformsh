@@ -6,7 +6,7 @@
 | Category | Correctness bug |
 | Affected function(s) | `_rfindfiles` (callers: `_load_parent_tffiles`, `_cmd_revgrep`) |
 | Empirically verified | Yes — reproduced on GNU bash 5.2.21 |
-| Status | Open — not yet fixed |
+| Status | **Fixed** — upstream PR [#51](https://github.com/pwillis-els/terraformsh/pull/51), merged as `4904d5e` (regression test: `tests/0008-rfindfiles-space-path.t`) |
 | Reference commit | d0a01c3 |
 
 > Note: line numbers in this document refer to commit d0a01c3. Fixes will
