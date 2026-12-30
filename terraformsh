@@ -264,8 +264,9 @@ _cmd_state () {
     fi
     # add '-backup=' to 'terraform state rm ...' command
     if [ "${cmd:-}" = "rm" ] ; then
-        # shellcheck disable=SC2155
-        local backupstate="$(_mktemp -p "$TERRAFORM_PWD" "backup.XXXXXXXXXX.tfstate")"
+        local backupstate
+        backupstate="$(_mktemp -p "$TERRAFORM_PWD" "backup.XXXXXXXXXX.tfstate")" || \
+            _errexit "Could not create a state backup file in '$TERRAFORM_PWD'"
         args+=("-backup=$backupstate")
         [ "${DRYRUN:-0}" = "1" ] && rm -f "$backupstate"
     fi
@@ -790,7 +791,8 @@ _mktemp () {
         _templatetmp="${_template%%XXXXXXXXXX*}$(_rand)${_template##*XXXXXXXXXX}"
         _new="$( printf "%s/%s" "${_dirprefix:-$_tmpdir}" "$_templatetmp" )"
         [ -e "$_new" ] && continue
-        "$_cmd" "$_new" 2>&- && break
+        "$_cmd" "$_new" && break
+        [ -e "$_new" ] || return 1 # not a name collision, so retrying will not help
     done
     printf %s "$_new"
 }
