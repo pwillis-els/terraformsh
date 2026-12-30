@@ -2,16 +2,22 @@
 
 | Field | Value |
 |-------|-------|
-| Severity | Maintainability |
+| Severity | Cleanup |
 | Category | Cleanup / reuse |
 | Affected function(s) | _cmd_plan, _cmd_plan_destroy, _cmd_destroy, _cmd_validate, _cmd_get, _cmd_refresh, _cmd_output, _cmd_force-unlock, _cmd_0.12upgrade, _cmd_0.13upgrade, _cmd_console, _cmd_init, _cmd_import, _cmd_taint, _cmd_untaint, _cmd_show (plus the special-cased _cmd_apply, _cmd_state, _cmd_workspace) |
 | Empirically verified | Reasoned + reproduced (drift shown on bash 5.2.21) |
-| Status | Open — not yet fixed |
+| Status | Not a bug |
 | Reference commit | d0a01c3 |
 
 > Note: line numbers in this document refer to commit d0a01c3. Fixes will
 > land as separate PRs, so line numbers WILL drift. Always locate the code by
 > **function name** and the quoted snippets below, not by line number.
+
+## Re-check on 30 December 2026
+
+Checked against commit `0c91747`. Where this section differs from the original text below, this section is the correct one.
+
+The repetition is real, but no wrong behavior was found. The different argument orders are not proof of a mistake, since Terraform commands accept arguments differently.
 
 ## Summary
 

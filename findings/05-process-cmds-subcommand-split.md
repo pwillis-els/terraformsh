@@ -6,12 +6,24 @@
 | Category | Correctness bug |
 | Affected function(s) | `_process_cmds` |
 | Empirically verified | Yes — reproduced on bash 5.x with a standalone harness using the verbatim function |
-| Status | Open — not yet fixed |
+| Status | Confirmed |
 | Reference commit | d0a01c3 |
 
 > Note: line numbers in this document refer to commit d0a01c3. Fixes will
 > land as separate PRs, so line numbers WILL drift. Always locate the code by
 > **function name** and the quoted snippets below, not by line number.
+
+## Re-check on 30 December 2026
+
+Checked against commit `0c91747`. Where this section differs from the original text below, this section is the correct one.
+
+Reproduced:
+
+- `terraformsh workspace select plan` runs `workspace select`, then `plan`.
+- `terraformsh workspace new test` runs `workspace new`, then `terraform test`.
+- `terraformsh output apply` runs `output`, then `apply`.
+
+Full resource addresses are rarely affected, since they contain a dot. Workspace and output names are the realistic cases.
 
 ## Summary
 

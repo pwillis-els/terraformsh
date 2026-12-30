@@ -2,16 +2,22 @@
 
 | Field | Value |
 |-------|-------|
-| Severity | Medium-Low |
+| Severity | Low |
 | Category | Correctness bug |
 | Affected function(s) | `_cmd_aws_bootstrap` (with `_final_vars`) |
 | Empirically verified | Yes — mechanism reproduced in isolation on bash 5.x |
-| Status | Open — not yet fixed |
+| Status | Confirmed |
 | Reference commit | d0a01c3 |
 
 > Note: line numbers in this document refer to commit d0a01c3. Fixes will
 > land as separate PRs, so line numbers WILL drift. Always locate the code by
 > **function name** and the quoted snippets below, not by line number.
+
+## Re-check on 30 December 2026
+
+Checked against commit `0c91747`. Where this section differs from the original text below, this section is the correct one.
+
+Reproduced: the last `init` receives the same file twice. Repeating the same value is normally harmless.
 
 ## Summary
 

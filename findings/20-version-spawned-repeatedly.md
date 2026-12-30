@@ -2,16 +2,22 @@
 
 | Field | Value |
 |-------|-------|
-| Severity | Maintainability |
+| Severity | Cleanup |
 | Category | Cleanup / efficiency |
 | Affected function(s) | `_tf_ver`, `_default_vars` (consumer: `_cmd_validate`) |
 | Empirically verified | Yes (bash 5.x, mock `terraform`) |
-| Status | Open — not yet fixed |
+| Status | Not a bug, can be done with 04 |
 | Reference commit | d0a01c3 |
 
 > Note: line numbers in this document refer to commit d0a01c3. Fixes will
 > land as separate PRs, so line numbers WILL drift. Always locate the code by
 > **function name** and the quoted snippets below, not by line number.
+
+## Re-check on 30 December 2026
+
+Checked against commit `0c91747`. Where this section differs from the original text below, this section is the correct one.
+
+Confirmed: `plan` calls `--version` twice. The cost is small, but parsing it in one place would also help to fix 04 and 06.
 
 ## Summary
 

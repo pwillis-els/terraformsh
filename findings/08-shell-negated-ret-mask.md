@@ -2,16 +2,24 @@
 
 | Field | Value |
 |-------|-------|
-| Severity | Medium-Low |
+| Severity | Low |
 | Category | Correctness bug |
 | Affected function(s) | _cmd_shell |
 | Empirically verified | Yes (bash 5.2.21) |
-| Status | Open — not yet fixed |
+| Status | Confirmed, needs a decision |
 | Reference commit | d0a01c3 |
 
 > Note: line numbers in this document refer to commit d0a01c3. Fixes will
 > land as separate PRs, so line numbers WILL drift. Always locate the code by
 > **function name** and the quoted snippets below, not by line number.
+
+## Re-check on 30 December 2026
+
+Checked against commit `0c91747`. Where this section differs from the original text below, this section is the correct one.
+
+Reproduced: when `get` fails, the shell still opens and terraformsh exits with the status of the shell.
+
+Opening the shell anyway can be useful for debugging. Correcting `ret` alone changes nothing, because it is never returned. The maintainer should first choose: stop before the shell, return the failure after the shell, or keep the behavior and remove `ret`.
 
 ## Summary
 

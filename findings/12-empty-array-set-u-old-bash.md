@@ -2,16 +2,26 @@
 
 | Field | Value |
 |-------|-------|
-| Severity | Portability |
+| Severity | High (portability) |
 | Category | Portability bug |
 | Affected function(s) | pervasive — every `_cmd_*` wrapper and the `*_ARGS` / `VARFILE_ARG` / `args` expansions |
 | Empirically verified | Yes (modern bash 5.2 passes; old bash <= 4.3 known to fail) |
-| Status | Open — not yet fixed |
+| Status | Confirmed, needs a decision |
 | Reference commit | d0a01c3 |
 
 > Note: line numbers in this document refer to commit d0a01c3. Fixes will
 > land as separate PRs, so line numbers WILL drift. Always locate the code by
 > **function name** and the quoted snippets below, not by line number.
+
+## Re-check on 30 December 2026
+
+Checked against commit `0c91747`. Where this section differs from the original text below, this section is the correct one.
+
+Reproduced with the `bash` Docker images. On 3.2, 4.2 and 4.3, `plan`, `apply`, `state list`, `workspace select` and `validate` all stop with `unbound variable`. They work on 4.4 and 5.2.
+
+Bash 3.2 is worse: terraformsh stops but still exits 0, so scripts see a success. This is the version included with macOS.
+
+The script also uses `declare -n`, which needs Bash 4.3, so protecting the empty arrays is not enough for Bash 3. The maintainer should choose between supporting old versions again, or documenting Bash 4.4 as the minimum and checking it at startup.
 
 ## Summary
 

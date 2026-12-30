@@ -2,16 +2,22 @@
 
 | Field | Value |
 |-------|-------|
-| Severity | Medium-High |
+| Severity | Medium |
 | Category | Correctness bug |
 | Affected function(s) | `_tf_ver`, `_default_vars` |
 | Empirically verified | Yes (bash 5.2.21) |
-| Status | Open — not yet fixed |
+| Status | Confirmed |
 | Reference commit | d0a01c3 |
 
 > Note: line numbers in this document refer to commit d0a01c3. Fixes will
 > land as separate PRs, so line numbers WILL drift. Always locate the code by
 > **function name** and the quoted snippets below, not by line number.
+
+## Re-check on 30 December 2026
+
+Checked against commit `0c91747`. Where this section differs from the original text below, this section is the correct one.
+
+Reproduced: with an unexpected version banner, terraformsh exits 1 and prints nothing. Normal Terraform and OpenTofu versions are not affected, so this mostly concerns wrappers and broken installs.
 
 ## Summary
 

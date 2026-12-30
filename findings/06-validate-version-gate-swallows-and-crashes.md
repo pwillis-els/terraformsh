@@ -2,16 +2,22 @@
 
 | Field | Value |
 |-------|-------|
-| Severity | Medium |
+| Severity | Low |
 | Category | Correctness bug |
 | Affected function(s) | _cmd_validate, _tf_ver |
 | Empirically verified | Yes (bash 5.2.21) |
-| Status | Open — not yet fixed |
+| Status | Confirmed, fix together with 04 |
 | Reference commit | d0a01c3 |
 
 > Note: line numbers in this document refer to commit d0a01c3. Fixes will
 > land as separate PRs, so line numbers WILL drift. Always locate the code by
 > **function name** and the quoted snippets below, not by line number.
+
+## Re-check on 30 December 2026
+
+Checked against commit `0c91747`. Where this section differs from the original text below, this section is the correct one.
+
+Reproduced with a fake `Terraform v0.x.1`: Bash prints `[: x: integer expression expected`, and `validate` still runs. Real releases have numeric versions, and most unexpected banners already stop at finding 04.
 
 ## Summary
 

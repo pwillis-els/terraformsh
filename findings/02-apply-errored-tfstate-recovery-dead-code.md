@@ -6,12 +6,21 @@
 | Category | Correctness bug |
 | Affected function(s) | _cmd_apply |
 | Empirically verified | Yes (bash 5.2 / reproduced here on this host) |
-| Status | Open — not yet fixed |
+| Status | Confirmed |
 | Reference commit | d0a01c3 |
 
 > Note: line numbers in this document refer to commit d0a01c3. Fixes will
 > land as separate PRs, so line numbers WILL drift. Always locate the code by
 > **function name** and the quoted snippets below, not by line number.
+
+## Re-check on 30 December 2026
+
+Checked against commit `0c91747`. Where this section differs from the original text below, this section is the correct one.
+
+Reproduced both cases with a fake Terraform:
+
+- `apply` fails and creates `errored.tfstate`: terraformsh exits immediately and never runs `state push`.
+- `apply` succeeds while an old `errored.tfstate` exists: terraformsh returns 1, so the next commands do not run.
 
 ## Summary
 

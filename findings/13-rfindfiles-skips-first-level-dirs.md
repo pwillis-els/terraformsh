@@ -6,12 +6,18 @@
 | Category | Correctness bug |
 | Affected function(s) | `_rfindfiles` (callers: `_load_parent_tffiles`, `_cmd_revgrep`) |
 | Empirically verified | Yes — reproduced on GNU bash 5.2.21 |
-| Status | Open — not yet fixed |
+| Status | Confirmed |
 | Reference commit | d0a01c3 |
 
 > Note: line numbers in this document refer to commit d0a01c3. Fixes will
 > land as separate PRs, so line numbers WILL drift. Always locate the code by
 > **function name** and the quoted snippets below, not by line number.
+
+## Re-check on 30 December 2026
+
+Checked against commit `0c91747`. Where this section differs from the original text below, this section is the correct one.
+
+Reproduced in a container: `/x/terraform.sh.tfvars` is ignored from `/x/one`, and `/top/terraform.sh.tfvars` is ignored from `/top`.
 
 ## Summary
 

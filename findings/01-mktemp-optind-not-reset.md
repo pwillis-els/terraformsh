@@ -2,16 +2,24 @@
 
 | Field | Value |
 |-------|-------|
-| Severity | High |
+| Severity | Medium-Low |
 | Category | Correctness bug |
 | Affected function(s) | `_mktemp` (called by `_cmd_state` for `state rm`) |
 | Empirically verified | Yes (bash 5.2.21) |
-| Status | Open — not yet fixed |
+| Status | Fixed in [#52](https://github.com/pwillis-els/terraformsh/pull/52) |
 | Reference commit | d0a01c3 |
 
 > Note: line numbers in this document refer to commit d0a01c3. Fixes will
 > land as separate PRs, so line numbers WILL drift. Always locate the code by
 > **function name** and the quoted snippets below, not by line number.
+
+## Re-check on 30 December 2026
+
+Checked against commit `0c91747`. Where this section differs from the original text below, this section is the correct one.
+
+Fixed by #52, with the test `tests/0009-mktemp-optind.t`.
+
+One claim below was wrong: a first `state rm` could not break a second one in the same run, because `_mktemp` runs in a subshell. Only a leading option such as `-b` triggered the bug. The backup was misplaced, not lost, since its path is printed in the command.
 
 ## Summary
 

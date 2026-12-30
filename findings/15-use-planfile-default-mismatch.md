@@ -2,16 +2,22 @@
 
 | Field | Value |
 |-------|-------|
-| Severity | Low |
+| Severity | Informational |
 | Category | Hygiene |
 | Affected function(s) | _cmd_destroy, _default_vars (and _cmd_plan, _cmd_apply, _cmd_plan_destroy by comparison) |
 | Empirically verified | Reasoned + standalone bash repro (bash 5.2.21) |
-| Status | Open — not yet fixed |
+| Status | No current impact |
 | Reference commit | d0a01c3 |
 
 > Note: line numbers in this document refer to commit d0a01c3. Fixes will
 > land as separate PRs, so line numbers WILL drift. Always locate the code by
 > **function name** and the quoted snippets below, not by line number.
+
+## Re-check on 30 December 2026
+
+Checked against commit `0c91747`. Where this section differs from the original text below, this section is the correct one.
+
+The code is as described, but `_default_vars` always sets the variable first, so the other default is not used in normal runs. This is optional cleanup, not a bug.
 
 ## Summary
 

@@ -2,16 +2,22 @@
 
 | Field | Value |
 |-------|-------|
-| Severity | Low |
+| Severity | Informational |
 | Category | Hygiene |
 | Affected function(s) | _readlinkf |
 | Empirically verified | Yes (bash 5.2.21) — but only as a *latent* fragility; not reachable in current code |
-| Status | Open — not yet fixed |
+| Status | No current impact |
 | Reference commit | d0a01c3 |
 
 > Note: line numbers in this document refer to commit d0a01c3. Fixes will
 > land as separate PRs, so line numbers WILL drift. Always locate the code by
 > **function name** and the quoted snippets below, not by line number.
+
+## Re-check on 30 December 2026
+
+Checked against commit `0c91747`. Where this section differs from the original text below, this section is the correct one.
+
+The code is as described, but all seven calls run inside `$(...)`, so nothing reaches the rest of the script. This is optional cleanup, not a bug.
 
 ## Summary
 

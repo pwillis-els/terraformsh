@@ -2,16 +2,29 @@
 
 | Field | Value |
 |-------|-------|
-| Severity | Low |
+| Severity | Medium-Low |
 | Category | Correctness bug |
 | Affected function(s) | _cmd_aws_bootstrap |
 | Empirically verified | Yes (bash 5.2.21) |
-| Status | Open — not yet fixed |
+| Status | Confirmed, one example was wrong |
 | Reference commit | d0a01c3 |
 
 > Note: line numbers in this document refer to commit d0a01c3. Fixes will
 > land as separate PRs, so line numbers WILL drift. Always locate the code by
 > **function name** and the quoted snippets below, not by line number.
+
+## Re-check on 30 December 2026
+
+Checked against commit `0c91747`. Where this section differs from the original text below, this section is the correct one.
+
+Reproduced:
+
+- With two `-b` files, the first bucket is used, while Terraform uses the last one.
+- `bucket = "two" # comment` gives the bucket name `two" # comment`.
+- When a key is missing, terraformsh exits without the "Make sure 'bucket' and 'dynamodb_table' are set" message.
+- New: `bucket="b"` without spaces is valid but is not recognized, and terraformsh exits without a message.
+
+The single-quote example below should be ignored, because single quotes are not valid in these files.
 
 ## Summary
 

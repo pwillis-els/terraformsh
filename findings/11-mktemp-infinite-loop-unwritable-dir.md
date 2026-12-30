@@ -2,16 +2,22 @@
 
 | Field | Value |
 |-------|-------|
-| Severity | Low-Medium |
+| Severity | Medium-Low |
 | Category | Correctness bug |
 | Affected function(s) | `_mktemp` (triggered via `_cmd_state`) |
 | Empirically verified | Yes — reproduced on GNU bash 5.2.21 (exit 124 / timed-out hang) |
-| Status | Open — not yet fixed |
+| Status | Confirmed, PR in preparation |
 | Reference commit | d0a01c3 |
 
 > Note: line numbers in this document refer to commit d0a01c3. Fixes will
 > land as separate PRs, so line numbers WILL drift. Always locate the code by
 > **function name** and the quoted snippets below, not by line number.
+
+## Re-check on 30 December 2026
+
+Checked against commit `0c91747`. Where this section differs from the original text below, this section is the correct one.
+
+Reproduced: `state rm` runs until it is killed, without any error. A fix also needs the caller to check the result of `_mktemp`, since `local x="$(...)"` hides the failure.
 
 ## Summary
 

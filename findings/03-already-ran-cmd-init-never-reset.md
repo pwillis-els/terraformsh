@@ -2,16 +2,28 @@
 
 | Field | Value |
 |-------|-------|
-| Severity | High |
+| Severity | Medium |
 | Category | Correctness bug |
 | Affected function(s) | `_cmd_init` (interacts with `_cmd_clean`, `_cmd_clean_modules`, and the command-dispatch loop) |
 | Empirically verified | Yes — mechanism reproduced in isolation on bash 5.2.21 |
-| Status | Open — not yet fixed |
+| Status | Confirmed, less impact than first written |
 | Reference commit | d0a01c3 |
 
 > Note: line numbers in this document refer to commit d0a01c3. Fixes will
 > land as separate PRs, so line numbers WILL drift. Always locate the code by
 > **function name** and the quoted snippets below, not by line number.
+
+## Re-check on 30 December 2026
+
+Checked against commit `0c91747`. Where this section differs from the original text below, this section is the correct one.
+
+Reproduced, but the impact is smaller than described below. Running `init` once for `plan apply` is useful and looks intentional. The problem appears in these cases:
+
+- `terraformsh validate init -upgrade`: the explicit `init` is skipped, and `-upgrade` is silently ignored.
+- `terraformsh init clean plan` with `TF_DATA_DIR=.terraform` and a configured backend: `plan` fails with real Terraform 1.17.3, because the backend must be initialized again. With the default data directory the same command works, because `clean` only removes files from `.terraform`.
+- `terraformsh init aws_bootstrap`: the `init` for the temporary local backend is skipped.
+
+A skipped `init` after `clean_modules` is normally harmless, because `get` installs the modules again.
 
 ## Summary
 

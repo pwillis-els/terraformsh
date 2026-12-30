@@ -2,16 +2,22 @@
 
 | Field | Value |
 |-------|-------|
-| Severity | Maintainability |
+| Severity | None |
 | Category | Cleanup / reuse |
 | Affected function(s) | _default_vars |
 | Empirically verified | Yes (divergence reproduced on bash 5.2.21) |
-| Status | Open — not yet fixed |
+| Status | Rejected |
 | Reference commit | d0a01c3 |
 
 > Note: line numbers in this document refer to commit d0a01c3. Fixes will
 > land as separate PRs, so line numbers WILL drift. Always locate the code by
 > **function name** and the quoted snippets below, not by line number.
+
+## Re-check on 30 December 2026
+
+Checked against commit `0c91747`. Where this section differs from the original text below, this section is the correct one.
+
+Not a bug. The opposite orders are needed so that the active tool wins in both cases: config files are read in order, so the last one wins, while var files are added at the front of the list, so the first one ends up last. Making the orders match would introduce a bug.
 
 ## Summary
 

@@ -2,16 +2,24 @@
 
 | Field | Value |
 |-------|-------|
-| Severity | Security |
+| Severity | Security (High) |
 | Category | Security |
 | Affected function(s) | `_load_conf`, `-E` option handler, `_default_vars` (`DEFAULT_CONF_FILES`) |
 | Empirically verified | Yes — mechanism reproduced on bash 5.2.21 |
-| Status | Open — not yet fixed |
+| Status | Confirmed, needs a decision |
 | Reference commit | d0a01c3 |
 
 > Note: line numbers in this document refer to commit d0a01c3. Fixes will
 > land as separate PRs, so line numbers WILL drift. Always locate the code by
 > **function name** and the quoted snippets below, not by line number.
+
+## Re-check on 30 December 2026
+
+Checked against commit `0c91747`. Where this section differs from the original text below, this section is the correct one.
+
+Reproduced: `plan` in a directory containing `.terraformshrc` or `terraformsh.conf` runs the code in them, even with `-N` (dry run).
+
+The README documents that these files are Bash, so this is a design choice with a risk, for example when running terraformsh in a repository you do not trust. Checking the file owner would not help, because cloned files belong to the user who cloned them. The maintainer should decide whether to ask for an explicit opt-in.
 
 ## Summary
 

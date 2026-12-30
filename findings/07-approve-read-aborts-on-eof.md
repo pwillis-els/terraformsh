@@ -2,16 +2,22 @@
 
 | Field | Value |
 |-------|-------|
-| Severity | Medium-Low |
+| Severity | Low |
 | Category | Correctness bug |
 | Affected function(s) | _cmd_approve |
 | Empirically verified | Yes (bash 5.2.21) |
-| Status | Open — not yet fixed |
+| Status | Confirmed |
 | Reference commit | d0a01c3 |
 
 > Note: line numbers in this document refer to commit d0a01c3. Fixes will
 > land as separate PRs, so line numbers WILL drift. Always locate the code by
 > **function name** and the quoted snippets below, not by line number.
+
+## Re-check on 30 December 2026
+
+Checked against commit `0c91747`. Where this section differs from the original text below, this section is the correct one.
+
+Reproduced with stdin at end of file: terraformsh exits 1 without the "Approval not given" message. It stops safely and the next commands do not run, so only the message is missing.
 
 ## Summary
 
