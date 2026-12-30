@@ -34,4 +34,33 @@ _t_state_rm_stops_when_backup_cannot_be_created () {
     fi
 }
 
-ext_tests="state_rm_stops_when_backup_cannot_be_created"
+# The second removal must not try the backup file name of the first one forever
+_t_state_rm_twice_creates_two_backups () {
+    mkdir -p "$tmp/twice" || return 1
+    cat > "$tmp/fake-terraform" <<'EOT'
+#!/bin/sh
+[ "$1" = "--version" ] && echo "Terraform v1.6.6" && exit 0
+echo "$*" >> "$TF_LOG_FILE"
+EOT
+    chmod +x "$tmp/fake-terraform"
+    : > "$tmp/log"
+    cd "$tmp/twice" || return 1
+
+    output="$(TERRAFORM="$tmp/fake-terraform" TF_LOG_FILE="$tmp/log" timeout 10 "$testsh_pwd/terraformsh" -D state rm null_resource.one state rm null_resource.two 2>&1)"
+    status=$?
+    if [ "$status" -ne 0 ]; then
+        echo "$base_name: ERROR: two 'state rm' in one run returned $status (124 means that it hangs)"
+        echo "$output"
+        return 1
+    fi
+
+    removals="$(grep -c "^state rm" "$tmp/log")"
+    backups="$(find . -name 'backup.*.tfstate' | wc -l)"
+    if [ "$removals" -ne 2 ] || [ "$backups" -ne 2 ]; then
+        echo "$base_name: ERROR: expected 2 removals and 2 backup files, got $removals and $backups"
+        echo "$output"
+        return 1
+    fi
+}
+
+ext_tests="state_rm_stops_when_backup_cannot_be_created state_rm_twice_creates_two_backups"
