@@ -788,7 +788,8 @@ _mktemp () {
     [ $# -lt 1 ] || _template="$1"
     [ ! "$_makedir" = "1" ] || _cmd="mkdir"
     while : ; do
-        _templatetmp="${_template%%XXXXXXXXXX*}$(_rand)${_template##*XXXXXXXXXX}"
+        _rand >/dev/null # not in a subshell, or every try would use the same name
+        _templatetmp="${_template%%XXXXXXXXXX*}$(printf "%x" "$_random")${_template##*XXXXXXXXXX}"
         _new="$( printf "%s/%s" "${_dirprefix:-$_tmpdir}" "$_templatetmp" )"
         [ -e "$_new" ] && continue
         "$_cmd" "$_new" && break
