@@ -133,7 +133,6 @@ _cmd_apply () {
     elif [ ${#VARFILE_ARG[@]} -gt 0 ] && [ $_use_varfiles -eq 1 ] ; then
       varfile_arg=("${VARFILE_ARG[@]}") # only if planfile disabled
     fi
-    [ ! -e errored.tfstate ] || errored=1 # Ignore pre-existing errored.tfstate
     _runcmd "$TERRAFORM" apply "${varfile_arg[@]}" "${APPLY_ARGS[@]}" "${args[@]}"
     ret=$?
     [ $ret -eq 0 ] || errored=$ret
