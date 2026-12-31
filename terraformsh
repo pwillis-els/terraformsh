@@ -774,8 +774,8 @@ _rand () { # Linear congruent generator: cc65
 # MacOS mktemp sucks and doesn't support -p (nor respects TMPDIR)
 _mktemp () {
     local OPTIND=1 OPTARG args
-    local _tmpdir="${TMPDIR:-/tmp}" _makedir=0 _dirprefix=""
-    local _cmd="touch" _template="tmp.XXXXXXXXXX" _new _templatetmp
+    local _tmpdir="${TMPDIR:-/tmp}" _makedir=0 _dirprefix="" _loops=100
+    local _template="tmp.XXXXXXXXXX" _new _templatetmp _err
     while getopts "dp:t:" args ; do
         case $args in
             d)  _makedir=1 ;;
@@ -786,14 +786,28 @@ _mktemp () {
     done
     shift $(($OPTIND-1))
     [ $# -lt 1 ] || _template="$1"
-    [ ! "$_makedir" = "1" ] || _cmd="mkdir"
     while : ; do
+        _loops=$(($_loops-1))
+        [ "$_loops" -gt 0 ] || _errexit "Infinite loop detected: cannot create tmpfile"
         _rand >/dev/null # not in a subshell, or every try would use the same name
         _templatetmp="${_template%%XXXXXXXXXX*}$(printf "%x" "$_random")${_template##*XXXXXXXXXX}"
         _new="$( printf "%s/%s" "${_dirprefix:-$_tmpdir}" "$_templatetmp" )"
-        [ -e "$_new" ] && continue
-        "$_cmd" "$_new" && break
-        [ -e "$_new" ] || return 1 # not a name collision, so retrying will not help
+        # A name is taken if anything is at that path, including a broken
+        # symlink that [ -e ] cannot see.
+        if [ -e "$_new" ] || [ -L "$_new" ] ; then continue ; fi
+        if [ "$_makedir" = "1" ] ; then
+            # mkdir fails if the name exists, and never follows a symlink.
+            _err="$(mkdir "$_new" 2>&1)" && break
+        else
+            # noclobber opens with O_EXCL, so it never overwrites or follows
+            # an existing name. touch would update it and return success.
+            _err="$( ( set -C ; : > "$_new" ) 2>&1 )" && break
+        fi
+        # Creation failed.  If the name is taken now, another process won the
+        # race, so a different name may work.  Otherwise retrying cannot help.
+        if [ -e "$_new" ] || [ -L "$_new" ] ; then continue ; fi
+        _stderrlog "Cannot create '$_new': ${_err##*"$_new": }"
+        return 1
     done
     printf %s "$_new"
 }

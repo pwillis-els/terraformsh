@@ -6,15 +6,20 @@ set -u
 
 _t_state_rm_stops_when_backup_cannot_be_created () {
     module="$tmp/module"
-    mkdir -p "$module" "$tmp/bin" || return 1
-    # Use a failing 'touch' rather than a read-only directory, because root
-    # (which runs the tests in CI) can still write to a read-only directory.
-    printf '%s\n' '#!/bin/sh' 'echo "touch: Permission denied" >&2' 'exit 1' > "$tmp/bin/touch"
-    chmod +x "$tmp/bin/touch"
-    cd "$module" || return 1
+    mkdir -p "$module" || return 1
+    # Make the backup file impossible to create.  A read-only directory does
+    # not stop root (which runs the tests in CI), so use /proc, which admits
+    # no new files even for root, when it is available; otherwise rely on
+    # permissions.
+    if [ -d /proc/self ] ; then
+        cd /proc/self || return 1
+    else
+        chmod 500 "$module" || return 1
+        cd "$module" || return 1
+    fi
 
     # 'timeout' returns 124 if terraformsh is still running after 10 seconds
-    output="$(PATH="$tmp/bin:$PATH" timeout 10 "$testsh_pwd/terraformsh" -N -D state rm null_resource.example 2>&1)"
+    output="$(timeout 10 "$testsh_pwd/terraformsh" -N -D state rm null_resource.example 2>&1)"
     status=$?
     if [ "$status" -eq 124 ]; then
         echo "$base_name: ERROR: 'state rm' hangs when the backup file cannot be created"
@@ -27,7 +32,7 @@ _t_state_rm_stops_when_backup_cannot_be_created () {
         return 1
     fi
 
-    if ! printf '%s\n' "$output" | grep -F -- "state backup file in '$module'" >/dev/null; then
+    if ! printf '%s\n' "$output" | grep -F -- "Could not create a state backup file in '" >/dev/null; then
         echo "$base_name: ERROR: no message about the backup file that could not be created"
         echo "$output"
         return 1
