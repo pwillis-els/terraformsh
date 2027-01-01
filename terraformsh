@@ -175,7 +175,10 @@ _cmd_validate () {
     _final_vars
     [ "${NO_DEP_CMDS:-0}" = "0" ] && _cmd_get
     declare -a args=("$@")
-    declare -a tfver_a=($(_tf_ver))
+    local tf_ver
+    tf_ver="$(_tf_ver)" || return 1
+    # shellcheck disable=SC2206 # split the version into major, minor and patch
+    declare -a tfver_a=($tf_ver)
     # If terraform version < 0.12, pass VARFILE_ARG to validate. Otherwise it's deprecated
     if [ "${tfver_a[0]:-}" = "0" ] && [ ${tfver_a[1]:-} -lt 12 ] ; then
         args+=("${VARFILE_ARG[@]}")
@@ -429,8 +432,7 @@ _cleanup_tmp () {
 }
 _tf_ver () {
     local tf_ver
-    tf_ver="$($TERRAFORM --version | grep -E "^Terraform v|^OpenTofu v" | cut -d 'v' -f 2)"
-    if [ $? -ne 0 ] || [ -z "$tf_ver" ] ; then
+    if ! tf_ver="$($TERRAFORM --version | grep -E "^(Terraform|OpenTofu) v[0-9]+\.[0-9]+\." | cut -d 'v' -f 2)" ; then
         _stderrlog "Error: '$TERRAFORM --version' failed?"
         return 1
     fi
@@ -554,8 +556,7 @@ _default_vars () {
 
     # Detect the name of the Terraform/OpenTofu binary
     if [ -z "${TERRAFORM_NICE_NAME:-}" ] || [ -z "${TERRAFORM_SHORT_NAME:-}" ] ; then
-        TERRAFORM_NICE_NAME="$($TERRAFORM --version | grep -E '^Terraform v|^OpenTofu v' | cut -d ' ' -f 1)"
-        if [ $? -ne 0 ] || [ -z "$TERRAFORM_NICE_NAME" ] ; then
+        if ! TERRAFORM_NICE_NAME="$($TERRAFORM --version | grep -E '^(Terraform|OpenTofu) v[0-9]+\.[0-9]+\.' | cut -d ' ' -f 1)" ; then
             _stderrlog "Error: '$TERRAFORM --version' failed?"
             return 1
         fi
